@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strictly neutral palette: every color has R == G == B. -->
+<resources>
+    <color name="paper">#FFFFFF</color>
+    <color name="ink">#111111</color>
+    <color name="gray_mid">#5C5C5C</color>
+    <color name="gray_light">#DADADA</color>
+    <color name="night">#000000</color>
+</resources>

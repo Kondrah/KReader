@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Minimal monochrome e-reader: device frame, page with text lines and a bookmark ribbon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Device frame -->
+    <path
+        android:fillColor="#111111"
+        android:pathData="M41,27 h26 a5,5 0 0 1 5,5 v44 a5,5 0 0 1 -5,5 h-26 a5,5 0 0 1 -5,-5 v-44 a5,5 0 0 1 5,-5 z" />
+    <!-- Screen / page -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40,31 h28 v42 h-28 z" />
+    <!-- Bookmark ribbon -->
+    <path
+        android:fillColor="#111111"
+        android:pathData="M59,31 h5 v10 l-2.5,-2.2 l-2.5,2.2 z" />
+    <!-- Text lines -->
+    <path
+        android:fillColor="#111111"
+        android:pathData="M43.5,44 h21 v2.4 h-21 z M43.5,50 h21 v2.4 h-21 z M43.5,56 h21 v2.4 h-21 z M43.5,62 h21 v2.4 h-21 z M43.5,68 h13 v2.4 h-13 z" />
+    <!-- Home dot -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,77 m-1.4,0 a1.4,1.4 0 1 0 2.8,0 a1.4,1.4 0 1 0 -2.8,0" />
+</vector>
