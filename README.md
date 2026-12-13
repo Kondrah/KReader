@@ -5,20 +5,14 @@ Tudo — interface **e conteúdo dos livros** — é exibido em preto, branco e 
 exceção são as cores de grifo escolhidas pelo leitor (há também "Grafite", para manter tudo em cinza).
 Funciona 100% offline (o app nem pede permissão de internet).
 
-## APK pronto
+## Baixar
 
-| Arquivo | Uso |
-|---|---|
-| `apk/KReader-1.0.0.apk` | **Instale este.** Versão release otimizada (≈8 MB). |
-| `apk/KReader-1.0.0-debug.apk` | Versão debug (≈28 MB), instala lado a lado com a release. |
-
-> A release está assinada com a chave de debug do Android SDK para poder ser instalada direto.
-> Para publicar, configure sua própria chave (veja "Assinatura" abaixo).
+O APK pronto fica em [Releases](../../releases/latest): baixe o `KReader-<versão>.apk`.
 
 Para instalar no celular: copie o APK para o aparelho e abra-o (permita "instalar apps de fontes desconhecidas"), ou via USB:
 
 ```bash
-adb install apk/KReader-1.0.0.apk
+adb install KReader-1.0.0.apk
 ```
 
 ## Abrir no Android Studio
@@ -46,8 +40,16 @@ Testes unitários: `./gradlew testDebugUnitTest`.
 
 ### Assinatura (release)
 
-Copie `keystore.properties.example` para `keystore.properties`, gere a chave com o comando indicado
-no arquivo e preencha as senhas. Sem esse arquivo, a release é assinada com a chave de debug.
+**No GitHub Actions** (`.github/workflows/android.yml`): o workflow monta o `keystore.properties` a partir
+dos segredos do repositório e gera o APK release assinado. Segredos necessários: `KEYSTORE_BASE64`
+(a chave em base64), `KEYSTORE_PASSWORD`, `KEY_ALIAS` e `KEY_PASSWORD`. Sem eles, o workflow ainda
+compila e testa, mas não publica APK.
+
+**No seu computador:** copie `keystore.properties.example` para `keystore.properties`, aponte para a sua
+chave e preencha as senhas. Sem esse arquivo, a release é assinada com a chave de debug.
+
+Guarde um backup da chave e das senhas: sem a mesma chave, versões novas não atualizam por cima das
+instaladas.
 
 ## Tecnologias
 
@@ -154,3 +156,7 @@ app/src/main/java/com/kreader/
   use o recorte de margens e o zoom.
 - A dobra da página é plana (reflexão ao longo do vinco com sombreamento), não uma malha 3D
   cilíndrica; isso mantém a animação leve e fluida em qualquer celular.
+
+## Licença
+
+O código do KReader está sob a [licença MIT](LICENSE). As bibliotecas de terceiros têm as próprias licenças, listadas em [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
